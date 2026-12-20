@@ -1,0 +1,24 @@
+services:
+  store:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DB_PATH: /app/data/store.db
+      # First admin (created on first start). Change these before first run.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-you@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-this-to-a-strong-password}
+      ADMIN_NAME: ${ADMIN_NAME:-Store Admin}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      SHIPROCKET_WEBHOOK_SECRET: ${SHIPROCKET_WEBHOOK_SECRET:-}
+    volumes:
+      # Persistent volume: your database (products, orders, accounts) lives here.
+      - store-data:/app/data
+volumes:
+  store-data:

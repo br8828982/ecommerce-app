@@ -1,0 +1,38 @@
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1a;--muted:#6b6b66;--line:#e4e4de;--accent:#14532d;--accent2:#e8f3ec;--danger:#b91c1c;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+#topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;color:var(--text)}
+.nav .spacer{flex:1}.nav a{color:var(--text);font-weight:600}
+main{max-width:1120px;margin:auto;padding:20px 16px 48px}
+footer{max-width:1120px;margin:auto;padding:24px 16px;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+.announce{background:var(--accent);color:#fff;text-align:center;padding:8px 12px;font-size:14px}
+.hero{padding:18px 0 6px}.hero h1{margin:0 0 6px;font-size:32px}
+.muted{color:var(--muted)}.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:var(--accent2)}
+.thumb{height:150px;border-radius:10px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:44px}
+.price{font-weight:800;font-size:18px}.mrp{text-decoration:line-through;color:var(--muted);margin-left:6px;font-weight:400;font-size:14px}
+.badge{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:var(--danger)}
+button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;display:inline-block}
+button.secondary,.btn.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
+button.danger{background:var(--danger)}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;margin:4px 0 12px}
+label{font-weight:600;font-size:14px}
+.form{max-width:460px;margin:24px auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:2;margin:0}.toolbar select{flex:1;margin:0}
+table{width:100%;border-collapse:collapse;background:var(--card)}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line)}.tabs button.active{background:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.stat{font-size:26px;font-weight:800}
+.timeline{list-style:none;padding:0}.timeline li{padding:10px 0 10px 22px;border-left:3px solid var(--accent2);position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.step{flex:1;min-width:90px;text-align:center;font-size:12px;padding:8px 4px;border-radius:8px;background:#eee;color:var(--muted)}.step.done{background:var(--accent2);color:var(--accent);font-weight:700}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;z-index:50}
+#toast.show{opacity:1}
+.error{background:#fee2e2;color:var(--danger);padding:12px;border-radius:10px;margin:12px 0}
+.notice{background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;margin:12px 0}
+@media(max-width:640px){.hero h1{font-size:25px}table{font-size:14px}th,td{padding:7px}}
